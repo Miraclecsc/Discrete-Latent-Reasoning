@@ -1,6 +1,31 @@
-# Discrete Latent Reasoning 
+<p align="center">
+  <a href="https://mqleet.github.io/DLR/">
+    <img src="assets/dlr-logo.svg" alt="Discrete Latent Reasoning logo" width="88" height="88">
+  </a>
+</p>
 
-This repository contains the open training code for **Discrete Latent Reasoning (DLR)**, organized from the submission *Why Struggle with Continuous Latents? Interpretable Discrete Latent Reasoning via Rendered Compression*.
+<h1 align="center">Discrete Latent Reasoning</h1>
+
+<p align="center">
+  <strong>Why Struggle with Continuous Latents?</strong><br>
+  Interpretable Discrete Latent Reasoning via Rendered Compression
+</p>
+
+<h3 align="center">NeurIPS 2026</h3>
+
+<p align="center">
+  <a href="https://mqleet.github.io/DLR/">
+    <img src="https://img.shields.io/badge/Project-Page-a44d36?style=flat&amp;logo=googlechrome&amp;logoColor=white" alt="Project Page">
+  </a>
+  <a href="https://arxiv.org/abs/2606.29712v2">
+    <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?style=flat&amp;logo=arxiv&amp;logoColor=white" alt="arXiv Paper">
+  </a>
+  <a href="https://huggingface.co/papers/2606.29712">
+    <img src="https://img.shields.io/badge/HF-Daily_Paper-ffd21e?style=flat&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face Daily Paper">
+  </a>
+</p>
+
+This repository contains the open training code for **Discrete Latent Reasoning (DLR)**, presented in *Why Struggle with Continuous Latents? Interpretable Discrete Latent Reasoning via Rendered Compression*, accepted at **NeurIPS 2026**.
 
 DLR turns rendered chain-of-thought traces into discrete latent tokens, then trains a language model over a joint text + latent vocabulary. The code is organized around the paper pipeline:
 
@@ -9,7 +34,7 @@ DLR turns rendered chain-of-thought traces into discrete latent tokens, then tra
 3. Train an augmented latent language model with latent-text alignment, latent SFT, and latent GRPO.
 4. Evaluate and optionally decode latent ids back into interpretable traces.
 
-## Repository Layout
+## 📁 Repository Layout
 
 ```text
 deepseek_codebook/        DeepSeek-OCR2 codebook training, id export, and latent decoding tools
@@ -21,7 +46,7 @@ examples/                 8-GPU launch scripts with environment-variable overrid
 
 The repository intentionally excludes model weights, generated datasets, checkpoints, evaluation runs, and cache files.
 
-## Installation
+## 🛠️ Installation
 
 ```bash
 cd Discrete_Latent_Reasoning
@@ -33,7 +58,7 @@ pip install -e latent_llm/trl
 
 Install a CUDA-specific PyTorch wheel first if your environment requires one.
 
-## Data Format
+## 📊 Data Format
 
 The codebook stage expects a Hugging Face dataset saved to disk with rendered CoT images and target text fields:
 
@@ -54,7 +79,7 @@ The exported codebook JSONL records should contain:
 
 The latent LLM training scripts consume processed JSONL files with `input_ids` and `labels`.
 
-## Training
+## 🚀 Training
 
 ### 1. Train the DeepSeek-OCR2 codebook
 
@@ -123,7 +148,7 @@ bash examples/run_latent_grpo_8gpu.sh
 
 The GRPO script implements final-answer rewards for arithmetic-style tasks. The paper's process-alignment reward depends on the auxiliary decoder and evaluator LLM; the decoder-side tooling is included in `deepseek_codebook/visualize_latent_ids.py`.
 
-## Latent Checkpoint Format
+## 💾 Latent Checkpoint Format
 
 Latent checkpoints are saved as a standard base model plus a `latent/` directory:
 
@@ -140,8 +165,23 @@ checkpoint/
 
 Latent token ids occupy `[base_vocab_size, base_vocab_size + num_latent_tokens - 1]`.
 
-## Notes
+## 📝 Notes
 
 - `latent_llm/trl/` is a local TRL fork containing the DLR latent embedding, LM head, SFT trainer, and GRPO trainer extensions.
 - `deepseek_codebook/model_source_10k/` contains the codebook-augmented DeepSeek-OCR2 model source. It does not include model weights.
 - Paths in scripts are defaults only; override them with environment variables or command-line arguments for your environment.
+
+## 📚 Citation
+
+If you find this work useful, please kindly cite our paper:
+
+```bibtex
+@article{chang2026discrete,
+  title   = {Why Struggle with Continuous Latents? Interpretable Discrete Latent Reasoning via Rendered Compression},
+  author  = {Chang, Shuochen and Liu, Qingyang and Wang, Shaobo and Gao, Bingjie and Ma, Qianli and Zhao, Haonan and Miao, Yibo and Sun, Yulin and Peng, Zelin and Li, Jiangtong and Niu, Li},
+  journal = {arXiv preprint arXiv:2606.29712},
+  year    = {2026},
+  note    = {Accepted at NeurIPS 2026},
+  url     = {https://arxiv.org/abs/2606.29712v2}
+}
+```
